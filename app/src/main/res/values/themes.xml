@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+
+    <!--<style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/dark_purple</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/panda_icon</item>
+        <item name="postSplashScreenTheme">@style/Theme.ClothPanda</item>
+    </style> -->
+    
+    <style name="Base.Theme.ClothPanda" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="windowSplashScreenBackground">@color/dark_purple</item>
+
+    </style>
+
+    <style name="Theme.ClothPanda" parent="Base.Theme.ClothPanda" />
+</resources>
