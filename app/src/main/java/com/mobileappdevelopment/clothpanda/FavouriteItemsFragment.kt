@@ -22,6 +22,7 @@ class FavouriteItemsFragment : Fragment() {
 
         binding.recylerViewForFavouriteItems.apply {
             layoutManager = GridLayoutManager(requireContext(), 2) // 2 columns
+
             adapter = FavouriteItemAdapter(favouriteItemList)
         }
 

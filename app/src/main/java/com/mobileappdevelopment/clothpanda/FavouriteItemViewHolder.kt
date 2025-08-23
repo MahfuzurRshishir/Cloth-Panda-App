@@ -8,6 +8,7 @@ class FavouriteItemViewHolder(
     : RecyclerView.ViewHolder (cardDesignForFavBinding.root){
 
     fun bindItem(item: Item){
+
         val price= "$"+item.price.toString()
         cardDesignForFavBinding.imgOfFavourite.setImageResource(item.img)
         cardDesignForFavBinding.titleOfFavourite.text = item.title
