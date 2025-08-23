@@ -6,5 +6,7 @@
     <color name="dark_purple">#280A5B</color>
     <color name="fade_purple">#9864F2</color>
     <color name="yellow">#FFC107</color>
-    <color name="light_purple">#D1B9FA</color>
+    <color name="light_purple">#D6C5F2</color>
+    <color name="orange">#FF5722</color>
+    <color name="red">#F44336</color>
 </resources>

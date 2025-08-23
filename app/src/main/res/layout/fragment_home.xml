@@ -1,29 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".HomeFragment"
-    android:background="@color/white">
+    android:background="@color/white"
+    tools:context=".HomeFragment">
 
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/categoriesForHome"
-        android:name="com.mobileappdevelopment.clothpanda.CategoriesFragment"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/menFragForHome"
+            android:name="com.mobileappdevelopment.clothpanda.MenFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/womenFragForHome"
+            android:name="com.mobileappdevelopment.clothpanda.WomenFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/kidsFragForHome"
+            android:name="com.mobileappdevelopment.clothpanda.KidsFragment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
 
 
-
-
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="Home Fragment"
-        android:textColor="@color/black"
-        android:textSize="30dp"
-        android:gravity="center"
-
-        />
-
-</FrameLayout>
+    </LinearLayout>
+</ScrollView>

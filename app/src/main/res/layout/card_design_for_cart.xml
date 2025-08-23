@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="8dp"
+    android:id="@+id/cardViewCart"
+    >
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        >
+
+            <ImageView
+                android:id="@+id/selectorOfItem"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/circle"
+                android:scaleType="centerCrop"
+                android:layout_gravity="center"
+                android:layout_margin="10dp"
+                />
+            <ImageView
+                android:id="@+id/imgOfItem"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/kids1"
+                android:scaleType="centerCrop"
+                android:layout_marginLeft="5dp"
+                />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        >
+            <TextView
+                android:id="@+id/titleOfItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kid's Dress 1"
+                android:textStyle="normal"
+                android:textSize="17sp"
+                android:layout_marginLeft="10dp"
+                />
+
+            <TextView
+                android:id="@+id/descriptionOfItem"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Description of the product"
+                android:textStyle="normal"
+                android:textSize="13sp"
+                android:layout_marginLeft="10dp"
+                android:textAlignment="center"
+                />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="30dp"
+            >
+            <TextView android:id="@+id/priceOfItem"
+                android:layout_height="wrap_content"
+                android:layout_width="wrap_content"
+                android:text="$100"
+                android:textSize="20dp"
+                android:textStyle="bold"
+                android:layout_marginLeft="10dp"
+                android:textColor="@color/red"
+                />
+            <ImageView
+                android:id="@+id/minusItem"
+                android:layout_width="15sp"
+                android:layout_height="15sp"
+                android:src="@drawable/minus"
+                android:scaleType="centerCrop"
+                android:layout_gravity="center"
+                android:layout_marginLeft="40dp"
+                />
+            <TextView
+                android:id="@+id/quantityOfItem"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:text="04"
+                android:textSize="18dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginBottom="10dp"
+                android:textAlignment="center"
+                android:layout_marginTop="5sp"
+
+                />
+            <ImageView
+                android:id="@+id/plusItem"
+                android:layout_width="15sp"
+                android:layout_height="15sp"
+                android:src="@drawable/plus"
+                android:scaleType="centerCrop"
+                android:layout_gravity="center"
+                android:layout_marginLeft="10dp"
+                />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

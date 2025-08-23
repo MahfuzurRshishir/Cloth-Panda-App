@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MenFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginLeft="10dp"
+        android:paddingLeft="10dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_linear_for_item_heading"
+
+
+
+
+        >
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Men's Items"
+            android:textSize="18dp"
+            android:textStyle="normal"
+
+
+
+            />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="See All >"
+            android:textSize="15dp"
+            android:textStyle="normal"
+            android:layout_marginLeft="220dp"
+            android:textColor="#736F6F"
+
+
+
+            />
+    </LinearLayout>
+
+    <!-- TODO: Update blank fragment layout -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/recylerViewForMenItems"
+        android:layout_marginTop="40dp"
+        >
+
+
+    </androidx.recyclerview.widget.RecyclerView>
+
+</FrameLayout>

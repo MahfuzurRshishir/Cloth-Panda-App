@@ -6,6 +6,10 @@
     <string name="navigation_drawer_close">Close navigation drawer</string>
 
 
+    <!-- values for items  -->
+    <string-array name="item1">
+        <item id="img" />
+    </string-array>
 
 
 </resources>
