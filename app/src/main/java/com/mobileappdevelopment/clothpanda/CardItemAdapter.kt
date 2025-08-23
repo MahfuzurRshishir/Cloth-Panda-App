@@ -14,7 +14,8 @@ class CardItemAdapter(private val items: List<Item>)
     ): CardItemViewHolder {
         val from = LayoutInflater.from(parent.context)
         val binding = CardDesignForCartBinding.inflate(from, parent, false)
-        return CardItemViewHolder(binding)    }
+        return CardItemViewHolder(binding)
+    }
 
     override fun onBindViewHolder(
         holder: CardItemViewHolder,
