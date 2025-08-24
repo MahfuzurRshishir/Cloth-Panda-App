@@ -82,8 +82,6 @@
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:src="@drawable/cart"
-                android:textSize="25dp"
-                android:textStyle="bold"
                 android:layout_marginLeft="40dp"
                 android:paddingTop="10dp" />
 

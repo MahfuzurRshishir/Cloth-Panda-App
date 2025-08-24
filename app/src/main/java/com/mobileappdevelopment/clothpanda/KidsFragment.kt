@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.mobileappdevelopment.clothpanda.databinding.FragmentKidsBinding
-import com.mobileappdevelopment.clothpanda.databinding.FragmentWomenBinding
 
 
 class KidsFragment : Fragment() {
@@ -22,9 +21,6 @@ class KidsFragment : Fragment() {
 
         populateItems()
 
-        // binding.recylerViewForCardItems.apply {
-        //    layoutManager = GridLayoutManager(requireContext(),1)    //for vertical showing
-        //     adapter = ItemAdapter(itemList) }
 
         binding.recylerViewForKidsItems.apply {    //for horizontal showing
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)

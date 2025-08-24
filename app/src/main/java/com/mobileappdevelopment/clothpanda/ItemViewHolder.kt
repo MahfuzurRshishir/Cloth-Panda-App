@@ -50,10 +50,14 @@ class ItemViewHolder(
             item.isAddedToCart = !item.isAddedToCart
 
             if (item.isAddedToCart) {
+                cardViewItemsBinding.cartIconForCard.layoutParams.width = 35
+                cardViewItemsBinding.cartIconForCard.layoutParams.height = 35
                 cardViewItemsBinding.cartIconForCard.setImageResource(R.drawable.cartadded)
                 cartItemList.add(item)
                 Toast.makeText(itemView.context, "Added To Cart", Toast.LENGTH_SHORT).show()
             } else {
+                cardViewItemsBinding.cartIconForCard.layoutParams.width = 30
+                cardViewItemsBinding.cartIconForCard.layoutParams.height = 30
                 cardViewItemsBinding.cartIconForCard.setImageResource(R.drawable.cart)
                 cartItemList.remove(item)
                 Toast.makeText(itemView.context, "Removed From cart", Toast.LENGTH_SHORT).show()

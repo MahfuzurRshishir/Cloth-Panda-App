@@ -16,14 +16,10 @@ class MenFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         binding = FragmentMenBinding.inflate(inflater, container, false)
 
         populateItems()
 
-        // binding.recylerViewForCardItems.apply {
-        //    layoutManager = GridLayoutManager(requireContext(),1)    //for vertical showing
-        //     adapter = ItemAdapter(itemList) }
 
         binding.recylerViewForMenItems.apply {    //for horizontal showing
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.HORIZONTAL, false)

@@ -10,6 +10,7 @@ class Item (
     var title: String,
     var description: String,
     var price: Float,
+    var quantity: Int = 1,
     var isFavourite: Boolean = false,
     var isAddedToCart: Boolean = false
 

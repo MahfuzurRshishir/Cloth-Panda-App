@@ -14,5 +14,22 @@ class CardItemViewHolder(
         cardDesignForCartBinding.descriptionOfItem.text= item.description
         cardDesignForCartBinding.priceOfItem.text=price
 
+        cardDesignForCartBinding.plusItem.setOnClickListener {
+            item.quantity++
+//            item.price += item.price
+//            cardDesignForCartBinding.priceOfItem.text=item.price.toString()
+            cardDesignForCartBinding.quantityOfItem.text = item.quantity.toString()
+        }
+
+        cardDesignForCartBinding.minusItem.setOnClickListener {
+            if (item.quantity > 1) {
+                item.quantity--
+                cardDesignForCartBinding.quantityOfItem.text = item.quantity.toString()
+            }
+            if(item.quantity == 1){
+
+            }
+        }
+
     }
 }

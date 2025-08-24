@@ -30,7 +30,50 @@
         </LinearLayout>
 
     </ScrollView>
+    <ImageView
+        android:id="@+id/pandaFaceForFavourite"
+        android:layout_width="282dp"
+        android:layout_height="259dp"
+        android:layout_marginBottom="320dp"
+        android:src="@drawable/panda_icon_fav"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent"
+        />
 
+    <TextView
+        android:id="@+id/txtViewEmptyFavourite"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/bebas_neue"
+        android:text="Favourite List is Empty!"
+        android:textSize="35dp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/pandaFaceForFavourite"
+        app:layout_constraintStart_toStartOf="@+id/pandaFaceForFavourite"
+        app:layout_constraintTop_toBottomOf="@+id/pandaFaceForFavourite"
+        />
+
+    <TextView
+        android:id="@+id/txtViewFindMoreFavourite"
+        android:layout_width="130dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:text="Find More"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:background="@drawable/bg_profile_items"
+        android:elevation="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        app:layout_constraintEnd_toEndOf="@+id/txtViewEmptyFavourite"
+        app:layout_constraintStart_toStartOf="@+id/txtViewEmptyFavourite"
+        app:layout_constraintTop_toBottomOf="@+id/txtViewEmptyFavourite"
+        />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>

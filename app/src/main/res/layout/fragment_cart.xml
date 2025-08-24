@@ -12,7 +12,8 @@
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent"
+        tools:ignore="SpeakableTextPresentCheck">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -32,16 +33,17 @@
     </ScrollView>
 
     <ImageView
+        android:id="@+id/deleteIconOfCart"
         android:layout_width="50dp"
         android:layout_height="50dp"
-        android:src="@drawable/deletebefore"
         android:background="@color/white"
-        app:layout_constraintBottom_toTopOf="@+id/linearLayout"
+        android:src="@drawable/deletebefore"
+        app:layout_constraintBottom_toTopOf="@+id/linearLayoutOfCart"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="@+id/linearLayout" />
+        app:layout_constraintStart_toStartOf="@+id/linearLayoutOfCart" />
 
     <LinearLayout
-        android:id="@+id/linearLayout"
+        android:id="@+id/linearLayoutOfCart"
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:background="@color/white"
@@ -62,22 +64,69 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/checkoutOfCart"
             android:layout_width="150dp"
             android:layout_height="50dp"
             android:layout_gravity="center"
             android:layout_marginLeft="130dp"
             android:background="@drawable/bg_checkout_btn_cart"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
             android:paddingTop="8sp"
             android:text="Checkout >"
             android:textAlignment="center"
             android:textColor="@color/white"
             android:textSize="20dp"
-            android:clickable="true"
-            android:focusable="true"
-            android:foreground="?attr/selectableItemBackground"
 
 
             />
     </LinearLayout>
+
+
+    <ImageView
+        android:id="@+id/pandaFaceForCart"
+        android:layout_width="282dp"
+        android:layout_height="259dp"
+        android:layout_marginBottom="320dp"
+        android:src="@drawable/panda_icon_for_cart"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.497"
+        app:layout_constraintStart_toStartOf="parent"
+        />
+
+    <TextView
+        android:id="@+id/txtViewEmptyCart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/bebas_neue"
+        android:text="The Cart Is Empty!"
+        android:textSize="35dp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="@+id/pandaFaceForCart"
+        app:layout_constraintStart_toStartOf="@+id/pandaFaceForCart"
+        app:layout_constraintTop_toBottomOf="@+id/pandaFaceForCart"
+        />
+
+    <TextView
+        android:id="@+id/txtViewFindMoreCart"
+        android:layout_width="130dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:text="Find More"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:background="@drawable/bg_profile_items"
+        android:elevation="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        app:layout_constraintEnd_toEndOf="@+id/txtViewEmptyCart"
+        app:layout_constraintStart_toStartOf="@+id/txtViewEmptyCart"
+        app:layout_constraintTop_toBottomOf="@+id/txtViewEmptyCart"
+        />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

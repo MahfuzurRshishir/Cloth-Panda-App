@@ -136,7 +136,7 @@
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:layout_gravity="center"
-            android:layout_marginLeft="180dp"
+            android:layout_marginLeft="187dp"
             android:src="@drawable/sliding_icon_for_profile" />
     </LinearLayout>
 
