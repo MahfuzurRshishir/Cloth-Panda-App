@@ -59,7 +59,11 @@ class CartFragment : Fragment() {
 
         var totalPrice = 0f
         for(i in 0 until cartItemList.size){
-            totalPrice+= cartItemList[i].price
+            var itemTotal= 0f
+            for (j in 0 until cartItemList[i].quantity){
+                itemTotal+= cartItemList[i].price*cartItemList[i].quantity
+            }
+            totalPrice+= itemTotal
 
         }
 
