@@ -1,6 +1,6 @@
 package com.mobileappdevelopment.clothpanda
 
-
+import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Toast
@@ -12,23 +12,18 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.firebase.auth.FirebaseAuth
 import com.mobileappdevelopment.clothpanda.databinding.ActivityMainBinding
+
 
 class MainActivity : AppCompatActivity() {
 
     lateinit var btmNavView: BottomNavigationView
-
-    lateinit var binding:  ActivityMainBinding
-
+    lateinit var binding: ActivityMainBinding
     lateinit var toggle: ActionBarDrawerToggle
-
-
-
-
-
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        //installSplashScreen()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -41,149 +36,130 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        btmNavView=findViewById<BottomNavigationView>(R.id.bottom_nav_view)
+        btmNavView = findViewById(R.id.bottom_nav_view)
+        auth = FirebaseAuth.getInstance()
 
-
-        //drawer handles from here top nav bar and side drawer
+        // Drawer + toolbar setup
         binding.apply {
             navDrawerView.bringToFront()
             setSupportActionBar(topToolBar)
-            toggle= ActionBarDrawerToggle(
+            toggle = ActionBarDrawerToggle(
                 this@MainActivity, drawerLayoutNavbar,
                 R.string.navigation_drawer_open,
-                R.string.navigation_drawer_close)
+                R.string.navigation_drawer_close
+            )
 
             drawerLayoutNavbar.addDrawerListener(toggle)
             toggle.syncState()
 
-
-            val size: Int = btmNavView.menu.size()
             navDrawerView.setNavigationItemSelectedListener { menuItem ->
-                when(menuItem.itemId){
+                when (menuItem.itemId) {
                     R.id.home_from_drawer -> {
-                       // Toast.makeText(this@MainActivity,"Home is selected",Toast.LENGTH_SHORT)
-                        //    .show()
-                        btmNavView.isVisible=true
-                        btmNavView.selectedItemId=R.id.homeFragment
+                        btmNavView.isVisible = true
+                        btmNavView.selectedItemId = R.id.homeFragment
                         replaceFragment(HomeFragment())
                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
                     }
+
                     R.id.profile_from_drawer -> {
-                        //Toast.makeText(this@MainActivity,"profile is selected",Toast.LENGTH_SHORT)
-                        //    .show()
-                        btmNavView.isVisible=true
-                        btmNavView.selectedItemId=R.id.profileFragment
+                        btmNavView.isVisible = true
+                        btmNavView.selectedItemId = R.id.profileFragment
                         replaceFragment(ProfileFragment())
                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
-
                     }
+
                     R.id.orders_from_drawer -> {
-                        //Toast.makeText(this@MainActivity,"orders is selected",Toast.LENGTH_SHORT)
-                        //    .show()
-
-                        btmNavView.isVisible=false
-
+                        btmNavView.isVisible = false
                         replaceFragment(OrdersFragment())
                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
-
                     }
+
                     R.id.favourite_from_drawer -> {
-                        //Toast.makeText(this@MainActivity,"favourite is selected",Toast.LENGTH_SHORT)
-                       //     .show()
-                        btmNavView.isVisible=true
-                        btmNavView.selectedItemId=R.id.favouriteFragment
+                        btmNavView.isVisible = true
+                        btmNavView.selectedItemId = R.id.favouriteFragment
                         replaceFragment(FavouriteFragment())
                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
-
                     }
+
                     R.id.supoort_from_drawer -> {
-                        //Toast.makeText(this@MainActivity,"support is selected",Toast.LENGTH_SHORT)
-                        //    .show()
-                        btmNavView.isVisible=false
+                        btmNavView.isVisible = false
                         replaceFragment(SupportFragment())
                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
-
                     }
-                     R.id.settings_from_drawer -> {
-                        //Toast.makeText(this@MainActivity,"settings is selected",Toast.LENGTH_SHORT)
-                        //    .show()
-                         btmNavView.isVisible=false
-                         replaceFragment(SettingsFragment())
-                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
 
-                     }
-                     R.id.logout_from_drawer -> {
-                        Toast.makeText(this@MainActivity,"logout is selected",Toast.LENGTH_SHORT)
-                            .show()
+                    R.id.settings_from_drawer -> {
+                        btmNavView.isVisible = false
+                        replaceFragment(SettingsFragment())
+                        drawerLayoutNavbar.closeDrawer(GravityCompat.START)
+                    }
 
-                         drawerLayoutNavbar.closeDrawer(GravityCompat.START)
+                    // ✅ LOGOUT HANDLING (new)
+                    R.id.logout_from_drawer -> {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "Logging out...",
+                            Toast.LENGTH_SHORT
+                        ).show()
 
-                     }
+                        auth.signOut() // Firebase logout
+                        drawerLayoutNavbar.closeDrawer(GravityCompat.START)
 
-
-
+                        // Navigate back to login fragment
+                        val intent = Intent(this@MainActivity, AuthActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                        finish()
+                    }
                 }
 
                 true
             }
 
-            //fragments are handling from here bottom nav bar
-
-
+            // Bottom nav handling
             btmNavView.setOnItemSelectedListener { item ->
-                val id=item.itemId
-                if(id==R.id.homeFragment){
-
-                    navDrawerView.setCheckedItem(R.id.home_from_drawer)
-                    replaceFragment(HomeFragment())
-
-                }else if(id==R.id.cartFragment){
-                    //Toast.makeText(this, "CART", Toast.LENGTH_LONG).show()
-                    val size: Int = navDrawerView.getMenu().size()
-
-                    for (i in 0..<size) {
-                        navDrawerView.getMenu().getItem(i).setChecked(false)
+                val id = item.itemId
+                when (id) {
+                    R.id.homeFragment -> {
+                        navDrawerView.setCheckedItem(R.id.home_from_drawer)
+                        replaceFragment(HomeFragment())
                     }
-                    replaceFragment(CartFragment())
 
+                    R.id.cartFragment -> {
+                        val size: Int = navDrawerView.menu.size()
+                        for (i in 0..<size) {
+                            navDrawerView.menu.getItem(i).isChecked = false
+                        }
+                        replaceFragment(CartFragment())
+                    }
 
-                }else if(id==R.id.favouriteFragment){
-                    // Toast.makeText(this, "FAVOURITE", Toast.LENGTH_LONG).show()
-                    navDrawerView.setCheckedItem(R.id.favourite_from_drawer)
-                    replaceFragment(FavouriteFragment())
+                    R.id.favouriteFragment -> {
+                        navDrawerView.setCheckedItem(R.id.favourite_from_drawer)
+                        replaceFragment(FavouriteFragment())
+                    }
 
-                }else if(id==R.id.profileFragment){
-                    navDrawerView.setCheckedItem(R.id.profile_from_drawer)
-                    // Toast.makeText(this, "PROFILE", Toast.LENGTH_LONG).show()
-                    replaceFragment(ProfileFragment())
-
+                    R.id.profileFragment -> {
+                        navDrawerView.setCheckedItem(R.id.profile_from_drawer)
+                        replaceFragment(ProfileFragment())
+                    }
                 }
 
-                return@setOnItemSelectedListener true
+                true
             }
-
-
         }
-
-
-
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        return if(toggle.onOptionsItemSelected(item)){
+        return if (toggle.onOptionsItemSelected(item)) {
             true
-        }else{
-            return super.onOptionsItemSelected(item)
+        } else {
+            super.onOptionsItemSelected(item)
         }
-
     }
 }
 
-private fun MainActivity.replaceFragment(fragment : androidx.fragment.app.Fragment) {
+private fun MainActivity.replaceFragment(fragment: androidx.fragment.app.Fragment) {
     val fragmentManager = supportFragmentManager
     val fragmentTransaction = fragmentManager.beginTransaction()
     fragmentTransaction.replace(R.id.frag_container, fragment)
     fragmentTransaction.commit()
-
 }
-

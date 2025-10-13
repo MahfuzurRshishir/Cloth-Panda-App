@@ -10,22 +10,34 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.ClothPanda">
-        <activity
-            android:name=".ItemsDetailActivity"
-            android:exported="false" />
+        android:theme="@style/Theme.ClothPanda"
+        tools:targetApi="34">
+
+        <!-- Splash screen (first activity to launch) -->
         <activity
             android:name=".SplashScreen"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Authentication Activity (Login / Signup / ForgotPassword fragments) -->
+        <activity
+            android:name=".AuthActivity"
+            android:exported="false"
+            />
+
+        <!-- Main App Activity (Home, Drawer, Bottom Nav, etc.) -->
         <activity
             android:name=".MainActivity"
-            android:exported="false"></activity>
+            android:exported="false"
+            />
+
+        <activity
+            android:name=".ItemsDetailActivity"
+            android:exported="false" />
 
         <meta-data
             android:name="preloaded_fonts"

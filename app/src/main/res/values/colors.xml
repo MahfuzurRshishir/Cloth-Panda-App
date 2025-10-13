@@ -8,5 +8,6 @@
     <color name="yellow">#FFC107</color>
     <color name="light_purple">#D6C5F2</color>
     <color name="orange">#FF5722</color>
-    <color name="red">#F44336</color>
+    <color name="purple_500">#2196F3</color>
+    <color name="red">#71090D</color>
 </resources>

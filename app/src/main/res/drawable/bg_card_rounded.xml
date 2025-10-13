@@ -1,0 +1,8 @@
+<!-- res/drawable/bg_card_rounded.xml -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#13457A" />
+    <corners android:radius="20dp" />
+    <padding android:left="16dp" android:right="16dp" />
+
+</shape>
